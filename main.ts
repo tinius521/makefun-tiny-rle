@@ -1,1 +1,13 @@
-import{readdirSync as l,readFileSync as r,writeFileSync as w}from"fs";const e=process.env,i=e.MAKEFUN_INPUT_DIR||"/input",o=e.MAKEFUN_OUTPUT_DIR||"/output",f=l(i)[0],s=r(i+"/"+f,"utf8").split("\n"),t=+s[0],a=[];for(let k=1;k<=t;k++){const line=s[k];a.push(line.replace(/(.)\1*/g,(m,c)=>m.length+c))}const outFile=o+"/"+f.slice(0,-3)+".out";w(outFile,a.join("\n")+"\n")
+import { readdirSync, readFileSync, writeFileSync } from "fs";
+const env = process.env;
+const inDir = env.MAKEFUN_INPUT_DIR || "/input";
+const outDir = env.MAKEFUN_OUTPUT_DIR || "/output";
+const file = readdirSync(inDir)[0];
+const lines = readFileSync(inDir + "/" + file, "utf8").split("\n");
+const t = +lines[0];
+const out = [];
+for (let k = 1; k <= t; k++) {
+  out.push(lines[k].replace(/(.)\1*/g, (m, c) => m.length + c));
+}
+const outFile = outDir + "/" + file.slice(0, -3) + ".out";
+writeFileSync(outFile, out.join("\n") + "\n");
